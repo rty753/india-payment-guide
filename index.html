@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Payment System Guide — TatataPay</title>
+    <style>
+        :root { --primary: #1a1f71; --accent: #ff6b00; --bg: #f8f9fa; --text: #333; --border: #e0e0e0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #1a1f71, #ff6b00); color: #fff; padding: 40px 20px; text-align: center; }
+        header h1 { font-size: 2em; margin-bottom: 10px; }
+        header p { opacity: 0.9; font-size: 1.1em; }
+        nav { background: #fff; border-bottom: 2px solid var(--border); padding: 15px 20px; position: sticky; top: 0; z-index: 100; }
+        nav a { color: var(--primary); text-decoration: none; margin-right: 18px; font-weight: 600; font-size: 0.9em; }
+        nav a:hover { color: var(--accent); }
+        section { background: #fff; margin: 20px 0; padding: 30px; border-radius: 8px; border: 1px solid var(--border); }
+        h2 { color: var(--primary); font-size: 1.5em; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); }
+        h3 { color: var(--primary); margin: 20px 0 10px; font-size: 1.2em; }
+        h4 { margin: 15px 0 8px; color: #555; }
+        .step { background: #fff5eb; border-left: 4px solid var(--accent); padding: 15px 20px; margin: 15px 0; border-radius: 0 6px 6px 0; }
+        .step-number { display: inline-block; background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-weight: bold; margin-right: 10px; font-size: 0.9em; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 15px 0; border-radius: 0 6px 6px 0; }
+        .warning::before { content: "⚠️ "; }
+        .info { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 15px 20px; margin: 15px 0; border-radius: 0 6px 6px 0; }
+        .info::before { content: "ℹ️ "; }
+        .success { background: #d4edda; border-left: 4px solid #28a745; padding: 15px 20px; margin: 15px 0; border-radius: 0 6px 6px 0; }
+        .success::before { content: "✅ "; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 12px 15px; text-align: left; border: 1px solid var(--border); }
+        th { background: var(--primary); color: #fff; font-weight: 600; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        code { background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 0.9em; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 6px; margin: 15px 0; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.9em; white-space: pre; }
+        ul, ol { padding-left: 25px; margin: 10px 0; }
+        li { margin: 5px 0; }
+        img.screenshot { max-width: 100%; border: 1px solid #ddd; border-radius: 6px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .toc { background: #fff; padding: 20px 30px; border-radius: 8px; border: 1px solid var(--border); margin: 20px 0; }
+        .toc h3 { margin-top: 0; }
+        .toc a { display: block; padding: 5px 0; color: var(--primary); text-decoration: none; }
+        .toc a:hover { color: var(--accent); }
+        footer { text-align: center; padding: 30px; color: #888; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🇮🇳 India Payment System Guide</h1>
+    <p>Complete setup guide for UPI payment channels on TatataPay</p>
+</header>
+
+<div class="container">
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#supported">UPI Methods</a>
+    <a href="#add-card">Add Card</a>
+    <a href="#otp-monitoring">OTP Monitor</a>
+    <a href="#sms-records">SMS Records</a>
+    <a href="#merchant-setup">Merchants</a>
+    <a href="#order-flow">Orders</a>
+    <a href="#risk-control">Risk Control</a>
+    <a href="#payout">Payouts</a>
+    <a href="#faq">FAQ</a>
+</nav>
+
+<div class="toc">
+    <h3>📑 Table of Contents</h3>
+    <a href="#overview">1. System Overview</a>
+    <a href="#supported">2. Supported UPI Payment Methods</a>
+    <a href="#add-card">3. Adding a UPI Collection Card</a>
+    <a href="#otp-monitoring">4. Setting Up OTP Monitoring</a>
+    <a href="#sms-records">5. SMS Transaction Records</a>
+    <a href="#merchant-setup">6. Merchant & Supplier Onboarding</a>
+    <a href="#order-flow">7. Collection Order Flow</a>
+    <a href="#payout">8. Payout (Payment Proxy) Flow</a>
+    <a href="#risk-control">9. Risk Control Settings</a>
+    <a href="#faq">10. Troubleshooting & FAQ</a>
+</div>
+
+<!-- Section 1: Overview -->
+<section id="overview">
+    <h2>1. System Overview</h2>
+    <p>TatataPay is a fully-managed payment gateway system designed for iGaming operators and PSPs. This guide covers the setup and operation of <strong>India UPI payment channels</strong>.</p>
+
+    <h3>Key Roles</h3>
+    <table>
+        <tr><th>Role</th><th>Description</th><th>Responsibility</th></tr>
+        <tr><td><strong>Payment Company (You)</strong></td><td>System operator</td><td>Manage the platform, process orders, monitor funds</td></tr>
+        <tr><td><strong>Merchant</strong></td><td>Your client (gaming platform)</td><td>Sends collection/payout orders via API</td></tr>
+        <tr><td><strong>Supplier (码商)</strong></td><td>Account provider</td><td>Provides UPI/bank accounts, monitors transactions</td></tr>
+    </table>
+
+    <h3>📸 Home Dashboard</h3>
+    <img src="images/01-home-settings.jpg" alt="Home dashboard showing order statistics and settings" class="screenshot">
+    <p>The Home page displays: Collection order statistics (yesterday & today), Payout order statistics, Last 10 minutes real-time data, Settings (default country), and Balance Statistics (Total Merchant Balance & Total Supplier Balance).</p>
+
+    <div class="info">Make sure <strong>default country</strong> is set to <code>印度</code> (India) in the Settings section at the bottom of the Home page. This determines which payment channels are available.</div>
+</section>
+
+<!-- Section 2: Supported Methods -->
+<section id="supported">
+    <h2>2. Supported UPI Payment Methods (India)</h2>
+    <table>
+        <tr><th>Channel Type</th><th>Description</th><th>Checkout Counter Options</th></tr>
+        <tr><td>🟢 <strong>UPI全唤醒 (UPI Full Wake)</strong></td><td>Click-to-pay via UPI apps (PhonePe, GPay, Paytm)</td><td>Payment wake PE+GO+UPI scan</td></tr>
+        <tr><td>🟢 <strong>UPI扫码 (UPI Scan)</strong></td><td>Customer scans QR code to pay</td><td>Scan + UPI, Common</td></tr>
+        <tr><td>🟡 <strong>动态对接通道 (Dynamic Channel)</strong></td><td>Dynamically routed payment channel</td><td>Common</td></tr>
+        <tr><td>🔵 <strong>Automatic bank payment</strong></td><td>Bank transfer (IMPS/NEFT)</td><td>Common</td></tr>
+    </table>
+
+    <h3>MQR (Merchant QR Code) Requirement</h3>
+    <div class="info">
+        <strong>UPI Full Wake</strong> requires an MQR (Merchant QR Code) linked to the account. Without MQR, you can only use <strong>UPI Scan</strong> mode.<br><br>
+        <strong>MQR</strong> = Commercial collection QR code applied for by an individual or company. It's required for the UPI wake (redirect to payment app) experience.
+    </div>
+</section>
+
+<!-- Section 3: Add Card -->
+<section id="add-card">
+    <h2>3. Adding a UPI Collection Card</h2>
+
+    <h3>📸 Bank Account List (India Mode)</h3>
+    <img src="images/02-bank-account-list.jpg" alt="Bank Account list showing UPI cards with monitoring info" class="screenshot">
+    <p>The Bank Account page shows all cards with their status (In Use / Disabled), card number, monitoring account & password, product info (UPI全唤醒 / UPI扫码), mode, risk control settings, balance, and daily statistics.</p>
+
+    <h3>📸 Add New Account Form</h3>
+    <img src="images/03-add-new-form.jpg" alt="Add New account form for India UPI" class="screenshot">
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <strong>Go to 账户管理 → Bank Account → click "+ Add New"</strong>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <strong>Fill in the form:</strong>
+        <h4>🔹 Base Info</h4>
+        <ul>
+            <li><strong>Supplier:</strong> Select the supplier providing the UPI account. Leave blank if self-operated (自营).</li>
+            <li><strong>Remarks:</strong> Optional label (e.g., "HDFC-UPI-01")</li>
+        </ul>
+        <h4>🔹 Account Details</h4>
+        <p><em>"Enter once; shared by pay-in and pay-out"</em></p>
+        <ul>
+            <li><strong>Bank Card Number:</strong> The bank account number linked to the UPI ID</li>
+            <li><strong>UPI account*:</strong> The UPI ID (e.g., <code>yogiraj8213@indusind</code>)</li>
+            <li><strong>account name:</strong> Account holder's name</li>
+        </ul>
+        <h4>🔹 业务类型 (Business Type)</h4>
+        <ul>
+            <li>✅ <strong>Collection</strong> — for receiving payments (代收)</li>
+            <li>✅ <strong>Payment</strong> — for sending payouts (代付)</li>
+            <li>Check both for combined 收付一体 (collection + payout on same card)</li>
+            <li><strong>"Pay-in only"</strong> button — restricts to collection only</li>
+        </ul>
+        <h4>🔹 Pay-in Channel</h4>
+        <ul>
+            <li><strong>Channel type (Product)*:</strong> Select from dropdown:
+                <ul>
+                    <li><code>UPI全唤醒</code> — Full wake (redirect to payment apps)</li>
+                    <li><code>UPI扫码</code> — QR scan mode</li>
+                </ul>
+            </li>
+            <li><strong>Mode:</strong> <code>Implant ID code</code> (default — embeds identification code for auto-matching)</li>
+            <li><strong>Confirm Mode Change:</strong> Check this only if you need to change the mode</li>
+            <li><strong>Page type:</strong>
+                <ul>
+                    <li><code>Common</code> — Standard checkout page</li>
+                    <li><code>Payment wake PE+GO+UPI scan</code> — Supports PhonePe, GPay wake + QR scan fallback</li>
+                    <li><code>Scan wake UPI transfer (NEW)</code> — QR scan with UPI transfer</li>
+                    <li><code>Pay first and popup later</code> — Customer pays first, then confirmation popup</li>
+                </ul>
+            </li>
+            <li><strong>Link:</strong> Paste the MQR link/UPI deep link data</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <strong>Click "Confirm" — the system will auto-generate:</strong>
+        <ul>
+            <li><strong>Monitoring Account</strong> (e.g., <code>999999@OUO</code>)</li>
+            <li><strong>Monitoring Password</strong> (e.g., <code>V3Z0XJ</code>)</li>
+        </ul>
+        <p>These credentials are used for OTP and bank monitoring setup.</p>
+    </div>
+
+    <div class="warning">Multiple cards can share the same monitoring account. You can modify monitoring credentials independently via the edit buttons next to each card.</div>
+
+    <h3>Card Status & Operations</h3>
+    <table>
+        <tr><th>Button</th><th>Function</th></tr>
+        <tr><td><strong>Start orders / Stop orders</strong></td><td>Enable or disable order acceptance for selected cards</td></tr>
+        <tr><td><strong>Edit</strong></td><td>Modify card details</td></tr>
+        <tr><td><strong>Risk control</strong></td><td>Set daily limits, balance caps, amount ranges</td></tr>
+        <tr><td><strong>record</strong></td><td>View card operation history</td></tr>
+        <tr><td><strong>Log</strong></td><td>View system logs for this card</td></tr>
+        <tr><td><strong>issued</strong></td><td>View issued/completed transactions</td></tr>
+        <tr><td><strong>Delete</strong></td><td>Remove the card</td></tr>
+        <tr><td><strong>关登录 / 清session</strong></td><td>Close login session / Clear session cache</td></tr>
+        <tr><td><strong>开查询 / 停查询</strong></td><td>Start/Stop balance query polling</td></tr>
+    </table>
+</section>
+
+<!-- Section 4: OTP Monitoring -->
+<section id="otp-monitoring">
+    <h2>4. Setting Up OTP Monitoring</h2>
+    <p>OTP monitoring captures SMS verification codes (OTP) from the phone linked to the UPI/bank account and automatically forwards them to the system backend. This is essential for automated net banking login and transaction verification.</p>
+
+    <h3>📸 OTP Monitoring Management</h3>
+    <img src="images/05-otp-monitor-list.jpg" alt="OTP Monitoring management page" class="screenshot">
+    <p>Shows all monitoring accounts with their status (Enable/Disable), related bank accounts, remarks, and operations (Delete, Modify, Associate account).</p>
+
+    <h3>📸 Add OTP Monitoring Account</h3>
+    <img src="images/06-otp-monitor-add.jpg" alt="Add OTP monitoring account dialog" class="screenshot">
+    <p>Fields: OTP monitoring account (enter the account identifier) and Remarks.</p>
+
+    <h3>Setup Steps</h3>
+    <div class="step">
+        <span class="step-number">1</span>
+        <strong>Install the monitoring app</strong> on the phone that receives OTP SMS for the bank/UPI account
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <strong>Grant all required permissions</strong> — ensure all permission indicators are green (top-left). If not, tap "Get Permissions" (top-right).
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <strong>Enter login credentials in the app:</strong>
+        <div class="code-block">Monitoring account: [your monitoring username]
+Login password: [your monitoring password]
+Server configuration: https://your-domain.com</div>
+        <p><em>Include <code>https://</code> prefix. Do NOT add a trailing slash <code>/</code></em></p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <strong>Tap Login</strong> — the app will start capturing OTP messages automatically
+    </div>
+
+    <h3>Template to Send to Local Operator</h3>
+    <div class="code-block">Please install the monitoring app and log in with:
+
+Monitoring account: XXXXXXXX
+Login password: XXXXXXXX
+Server configuration: https://your-domain.com
+
+After login, ensure all permission indicators are green.
+The app auto-captures and uploads OTP codes.</div>
+
+    <div class="success">Once connected, OTP codes from the phone will be automatically forwarded to the backend for net banking login and transaction verification.</div>
+</section>
+
+<!-- Section 5: SMS Records -->
+<section id="sms-records">
+    <h2>5. SMS Transaction Records</h2>
+
+    <h3>📸 SMS Transaction Record</h3>
+    <img src="images/07-sms-transaction-record.jpg" alt="SMS Transaction Record page showing captured messages" class="screenshot">
+    <p>This page shows all captured SMS messages from monitored phones. Each record includes:</p>
+    <ul>
+        <li><strong>Serial Number</strong> — Auto-incrementing ID</li>
+        <li><strong>Monitor</strong> — Monitoring number and account</li>
+        <li><strong>SMS Content</strong> — Full SMS text (e.g., "Cash Out Received. Amount: Tk 200.00, Customer: 013***9789, TxnID: 75H50YKS...")</li>
+        <li><strong>Information</strong> — Parsed name, card number, bank</li>
+        <li><strong>Account Change Type</strong> — Credit/Debit classification</li>
+        <li><strong>Time</strong> — Creation, Update, and Receive timestamps</li>
+    </ul>
+    <p>Filter by: SMS Serial Number, Monitoring Number, Parse status, Account Change Type, Card Number, Order Number, Bank, Transaction Amount, Date range.</p>
+
+    <div class="info">This is the raw data feed that powers the automatic order matching system. When a customer pays, the SMS is captured here and matched against pending orders.</div>
+</section>
+
+<!-- Section 6: Merchant Setup -->
+<section id="merchant-setup">
+    <h2>6. Merchant & Supplier Onboarding</h2>
+
+    <h3>Creating a Merchant</h3>
+    <div class="step">
+        <span class="step-number">1</span>
+        <strong>Go to Merchant → click "Add"</strong> → Enter Nickname, Account (login username), Password → Submit
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <strong>Copy Integration Credentials:</strong> Click the docking info copy button → Send to merchant's tech team
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <strong>Configure settings:</strong>
+        <ul>
+            <li><strong>Balance:</strong> View/modify merchant balance</li>
+            <li><strong>IP Whitelist:</strong> Add server IPs (format: <code>182.234.96.152,47.232.188.71</code>)</li>
+            <li><strong>Sub-account / bot:</strong> For Telegram bot integration, add group ID</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <strong>Merchant integrates via API</strong> using provided documentation. Our team assists during integration.
+    </div>
+
+    <h3>Creating a Supplier (码商)</h3>
+    <div class="step">
+        <span class="step-number">1</span>
+        <strong>Go to Supplier → click "Add"</strong> → Enter Nickname, Account, Password → Submit
+    </div>
+
+    <div class="info">Suppliers provide the actual bank/UPI accounts. If you operate your own accounts, you can skip supplier setup and manage cards directly as 自营 (self-operated).</div>
+</section>
+
+<!-- Section 7: Order Flow -->
+<section id="order-flow">
+    <h2>7. Collection Order Flow</h2>
+
+    <h3>📸 Collection Orders</h3>
+    <img src="images/08-collection-orders.jpg" alt="Collection Orders list page" class="screenshot">
+    <p>Shows all collection orders with: Order ID, Merchant ID, Supplier, Amount (Order Amount & Amount Payable), Account info (Identification Code), Order Status, Supplement type, Order Label, Timestamps, and Operations.</p>
+
+    <h3>Order Statuses</h3>
+    <table>
+        <tr><th>Status</th><th>Color</th><th>Meaning</th></tr>
+        <tr><td>Created</td><td>🟢 Green</td><td>Order created, waiting for payment</td></tr>
+        <tr><td>处理完毕 (Completed)</td><td>🔵 Blue</td><td>Payment confirmed</td></tr>
+        <tr><td>Timed Out</td><td>🟡 Yellow</td><td>No payment received within time limit</td></tr>
+        <tr><td>Exception</td><td>🔴 Red</td><td>Error during processing</td></tr>
+    </table>
+
+    <h3>Order Operations</h3>
+    <table>
+        <tr><th>Button</th><th>Function</th></tr>
+        <tr><td><strong>Supplement Order</strong></td><td>Manually confirm/match a payment to this order</td></tr>
+        <tr><td><strong>Callback</strong></td><td>Manually resend callback notification to merchant</td></tr>
+        <tr><td><strong>Release</strong></td><td>Release a stuck order</td></tr>
+        <tr><td><strong>Reject</strong></td><td>Reject/cancel the order</td></tr>
+        <tr><td><strong>Cashier</strong></td><td>Open the cashier/checkout page</td></tr>
+        <tr><td><strong>Details</strong></td><td>View full order details</td></tr>
+    </table>
+
+    <h3>Special Features</h3>
+    <ul>
+        <li><strong>Create Test Order:</strong> Button at top to create a test collection order for debugging</li>
+        <li><strong>Export Data Table:</strong> Export orders to spreadsheet</li>
+        <li><strong>Set Refresh Frequency:</strong> Auto-refresh interval for the order list</li>
+        <li><strong>Filter:</strong> today / Yesterday / All</li>
+    </ul>
+
+    <h3>Complete Collection Flow</h3>
+    <ol>
+        <li>Customer places order on merchant's gaming platform</li>
+        <li>Merchant sends collection request via API</li>
+        <li>System validates: API key, IP whitelist, merchant ID, channel ID</li>
+        <li>System allocates an available UPI account</li>
+        <li>System checks: account enabled? balance OK? within limits?</li>
+        <li>System generates <strong>cashier page link</strong></li>
+        <li>Customer pays via UPI (wake/scan)</li>
+        <li>OTP/SMS monitoring detects incoming payment</li>
+        <li>System auto-matches transaction to order via identification code + amount</li>
+        <li>System sends <strong>callback</strong> to merchant → Order complete ✅</li>
+    </ol>
+</section>
+
+<!-- Section 8: Payout -->
+<section id="payout">
+    <h2>8. Payout (Payment Proxy) Flow</h2>
+
+    <h3>📸 Payment Proxy Orders</h3>
+    <img src="images/09-payment-proxy-orders.jpg" alt="Payment Proxy Orders pool page" class="screenshot">
+    <p>The Payment Proxy Pool shows all payout orders with: Order Number, Merchant ID, Supplier, Amount (Order Amount & Amount Payable), Card information, Status/Supplement/Tag, Payment Proxy Status (Batch ID, Processing Status), Timestamps, and Operations.</p>
+
+    <h3>Payout Order Fields</h3>
+    <table>
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td>Order Amount</td><td>Amount to be paid out (e.g., ₹2000.00)</td></tr>
+        <tr><td>Amount Payable</td><td>Actual amount after fees (shown in green)</td></tr>
+        <tr><td>Card Number</td><td>Recipient's bank account number</td></tr>
+        <tr><td>Bank</td><td>Recipient's bank name</td></tr>
+        <tr><td>Account type</td><td>Bank account type</td></tr>
+        <tr><td>IFSC</td><td>Bank IFSC code (e.g., 422589, ABHY0065001)</td></tr>
+        <tr><td>Processing Status</td><td>Awaiting submission → Processing → Success/Failed</td></tr>
+    </table>
+
+    <h3>Payout Operations</h3>
+    <ul>
+        <li><strong>Details:</strong> View full payout details</li>
+        <li><strong>distribute:</strong> Distribute/assign the payout to a specific account</li>
+        <li><strong>Reject:</strong> Reject the payout request</li>
+        <li><strong>Supplement Order:</strong> Manually supplement order info</li>
+    </ul>
+
+    <h3>Payout Features</h3>
+    <ul>
+        <li><strong>Payout order automatic allocation:</strong> Toggle Yes/No — automatically assigns payouts to available accounts</li>
+        <li><strong>Order reject payout pool:</strong> Toggle for rejected order handling</li>
+        <li><strong>Batch Operation:</strong> Process multiple payouts at once</li>
+        <li><strong>APP order settings:</strong> Configure mobile app payout settings</li>
+    </ul>
+</section>
+
+<!-- Section 9: Risk Control -->
+<section id="risk-control">
+    <h2>9. Risk Control Settings</h2>
+
+    <h3>📸 Risk Control Dialog</h3>
+    <img src="images/04-risk-control.jpg" alt="Risk Control settings dialog" class="screenshot">
+    <p>The Risk Control dialog has two sections: <strong>代收风控 (Collection Risk Control)</strong> in green and <strong>代付风控 (Payout Risk Control)</strong> in orange.</p>
+
+    <h3>Collection Risk Control (代收风控)</h3>
+    <table>
+        <tr><th>Setting</th><th>Field Name</th><th>Example</th><th>Effect</th></tr>
+        <tr><td><strong>Daily Transaction Limit</strong></td><td>当日笔数上限</td><td><code>50</code></td><td>Auto-disable after 50 successful collections today</td></tr>
+        <tr><td><strong>Daily Amount Limit</strong></td><td>当日金额上限</td><td><code>500000</code></td><td>Auto-disable after ₹500,000 received today</td></tr>
+        <tr><td><strong>Balance Upper Limit</strong></td><td>Balance Upper Limit</td><td><code>1000000</code></td><td>Auto-disable when balance reaches ₹10 lakh</td></tr>
+        <tr><td><strong>Orders Per Minute</strong></td><td>Pay-in orders per minute limit</td><td><code>5</code></td><td>Max 5 incoming orders per minute</td></tr>
+        <tr><td><strong>Collection Range</strong></td><td>Collection Range</td><td><code>100-50000</code></td><td>Accept orders between ₹100-50,000 only</td></tr>
+    </table>
+
+    <p>Collection Range format examples:</p>
+    <ul>
+        <li><code>0-1000</code> — Accept ₹0 to ₹1,000</li>
+        <li><code>100,200,300,400</code> — Accept only these exact amounts</li>
+    </ul>
+
+    <h3>Payout Risk Control (代付风控)</h3>
+    <table>
+        <tr><th>Setting</th><th>Field Name</th><th>Effect</th></tr>
+        <tr><td><strong>Daily Transaction Limit</strong></td><td>当日笔数上限</td><td>Auto-disable payout after limit reached</td></tr>
+        <tr><td><strong>Daily Amount Limit</strong></td><td>当日金额上限</td><td>Auto-disable payout after amount reached</td></tr>
+        <tr><td><strong>Balance Upper Limit</strong></td><td>Balance Upper Limit</td><td>Payout balance cap</td></tr>
+        <tr><td><strong>Payout Range</strong></td><td>付款范围</td><td>Accepted payout amount range</td></tr>
+    </table>
+
+    <div class="warning">When any limit is reached, the card automatically stops accepting new orders. You must manually re-enable it or adjust the limits.</div>
+</section>
+
+<!-- Section 10: FAQ -->
+<section id="faq">
+    <h2>10. Troubleshooting & FAQ</h2>
+
+    <h3>Q: OTP monitoring is not capturing messages</h3>
+    <div class="step">
+        <ul>
+            <li>Check all permission indicators are <strong>green</strong> in the monitoring app</li>
+            <li>Verify server URL is correct (include <code>https://</code>, no trailing <code>/</code>)</li>
+            <li>Ensure phone has stable internet connection</li>
+            <li>Check OTP监控管理 page — is the monitoring status <strong>Enable</strong>?</li>
+            <li>Try: 关登录 → 清session → restart monitoring app</li>
+        </ul>
+    </div>
+
+    <h3>Q: Order stuck in "Created" status</h3>
+    <div class="step">
+        <ul>
+            <li>Verify the customer actually completed UPI payment</li>
+            <li>Check SMS Transaction Record — is the payment SMS captured?</li>
+            <li>If SMS is captured but not matched, use <strong>Supplement Order</strong> to manually match</li>
+            <li>Check if the identification code matches between order and payment</li>
+        </ul>
+    </div>
+
+    <h3>Q: Callback failed to merchant</h3>
+    <div class="step">
+        <ul>
+            <li>Check merchant server is reachable</li>
+            <li>Verify callback URL in merchant settings</li>
+            <li>Use the <strong>Callback</strong> button in order operations to resend</li>
+        </ul>
+    </div>
+
+    <h3>Q: Card auto-disabled / stopped accepting orders</h3>
+    <div class="step">
+        <ul>
+            <li>Click <strong>Risk control</strong> to check which limit was triggered</li>
+            <li>Adjust limits or click <strong>Start orders</strong> to re-enable</li>
+            <li>Check if login/query status shows errors (关登录/清session may help)</li>
+        </ul>
+    </div>
+
+    <h3>Q: What is "Implant ID code" mode?</h3>
+    <div class="step">
+        <p>The system embeds a unique identification code into each payment request. When the customer pays, the monitoring system captures the transaction and matches it to the order using this code + amount. This is the recommended and most reliable matching method.</p>
+    </div>
+
+    <h3>Q: Difference between UPI全唤醒 and UPI扫码?</h3>
+    <div class="step">
+        <ul>
+            <li><strong>UPI全唤醒 (Full Wake):</strong> Customer clicks a button → redirected to PhonePe/GPay/Paytm to complete payment. Requires MQR. Best user experience.</li>
+            <li><strong>UPI扫码 (Scan):</strong> Customer scans a QR code with their UPI app. Works without MQR. Good fallback option.</li>
+        </ul>
+    </div>
+
+    <h3>Q: How to add a proxy UPI card (from a supplier)?</h3>
+    <div class="step">
+        <ul>
+            <li>Same process as adding any card — go to <strong>Bank Account → Add New</strong></li>
+            <li>Select the <strong>Supplier</strong> who provides the UPI account</li>
+            <li>Fill in their UPI ID and bank details</li>
+            <li>Set up OTP monitoring on the supplier's phone</li>
+            <li>The supplier monitors transactions and manages the account balance</li>
+        </ul>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>TatataPay India Payment Guide — Internal Documentation</p>
+    <p>Last updated: June 2026</p>
+</footer>
+
+</body>
+</html>
